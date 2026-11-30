@@ -39,7 +39,7 @@ class ItemSetsTree extends AbstractBlockLayout
             'excludeRootItemSet' => false,
         ];
 
-        $data = $block ? $block->data() + $defaults : $defaults;
+        $data = $block ? ($block->data() ?? []) + $defaults : $defaults;
 
         $form = $this->formElementManager->get('Laminas\Form\Form');
         $form->add([
